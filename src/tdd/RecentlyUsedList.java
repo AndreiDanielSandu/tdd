@@ -8,6 +8,9 @@ public class RecentlyUsedList<T> {
     }
 
     public T get(int index) {
+        if (index < 0 || index >= items.size()) {
+            throw new IndexOutOfBoundsException("Index " + index + " is out of bounds");
+        }
         return items.get(index);
     }
 

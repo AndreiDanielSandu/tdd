@@ -30,4 +30,10 @@ public class RecentlyUsedListTest {
         assertThat(list.getSize(), is(2));
         assertThat(list.get(0), is("item1"));
     }
+
+    @Test(expected = IndexOutOfBoundsException.class)
+    public void throwsExceptionForInvalidIndex() {
+        RecentlyUsedList<String> list = new RecentlyUsedList<>();
+        list.get(5);
+    }
 }

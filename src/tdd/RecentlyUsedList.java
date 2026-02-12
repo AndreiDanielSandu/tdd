@@ -6,4 +6,11 @@ public class RecentlyUsedList<T> {
     public int getSize() {
         return items.size();
     }
+    public void add(T item) {
+        items.addFirst(item);
+    }
+
+    public T get(int index) {
+        return items.get(index);
+    }
 }

@@ -16,7 +16,18 @@ public class RecentlyUsedListTest {
         RecentlyUsedList<String> list = new RecentlyUsedList<>();
         list.add("first");
         list.add("second");
-        assertThat(list.get(0), is("second")); // Most recent is first [cite: 10]
+        assertThat(list.get(0), is("second"));
         assertThat(list.get(1), is("first"));
+    }
+
+    @Test
+    public void duplicatesAreMovedToFront() {
+        RecentlyUsedList<String> list = new RecentlyUsedList<>();
+        list.add("item1");
+        list.add("item2");
+        list.add("item1"); // Re-adding item1
+
+        assertThat(list.getSize(), is(2));
+        assertThat(list.get(0), is("item1"));
     }
 }

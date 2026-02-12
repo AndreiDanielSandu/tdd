@@ -10,4 +10,13 @@ public class RecentlyUsedListTest {
         RecentlyUsedList<String> list = new RecentlyUsedList<>();
         assertThat(list.getSize(), is(0));
     }
+
+    @Test
+    public void canAddAndRetrieveItems() {
+        RecentlyUsedList<String> list = new RecentlyUsedList<>();
+        list.add("first");
+        list.add("second");
+        assertThat(list.get(0), is("second")); // Most recent is first [cite: 10]
+        assertThat(list.get(1), is("first")); [cite: 9]
+    }
 }

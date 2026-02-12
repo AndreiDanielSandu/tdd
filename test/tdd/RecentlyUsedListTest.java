@@ -8,6 +8,6 @@ public class RecentlyUsedListTest {
     @Test
     public void listIsEmptyWhenInitialized() {
         RecentlyUsedList<String> list = new RecentlyUsedList<>();
-
+        assertThat(list.getSize(), is(0));
     }
 }
